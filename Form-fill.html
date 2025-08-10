@@ -140,10 +140,10 @@
             <div class="form-group">
                 <label for="age" class="required">Age</label>
                 <input type="number" id="age" name="age" required
-                       min="6" max="299" 
+                       min="12" max="328" 
                        placeholder="Enter your age">
                 <div class="error-message" id="ageError">
-                    Please enter a valid age between 6 and 299
+                    Please enter a valid age between 12 and 328
                 </div>
             </div>
             
@@ -211,8 +211,8 @@
                 // Validate age
                 const ageInput = document.getElementById('age');
                 if (!ageInput.validity.valid || 
-                    parseInt(ageInput.value) < 6 || 
-                    parseInt(ageInput.value) > 299) {
+                    parseInt(ageInput.value) < 12 || 
+                    parseInt(ageInput.value) > 328) {
                     document.getElementById('ageError').style.display = 'block';
                     isValid = false;
                 }
@@ -240,8 +240,8 @@
             
             document.getElementById('age').addEventListener('input', function() {
                 if (this.validity.valid && 
-                    parseInt(this.value) >= 6 && 
-                    parseInt(this.value) <= 299) {
+                    parseInt(this.value) >= 12 && 
+                    parseInt(this.value) <= 328) {
                     document.getElementById('ageError').style.display = 'none';
                 }
             });
