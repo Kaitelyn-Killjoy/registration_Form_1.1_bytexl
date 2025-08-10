@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --error-color: #e74c3c;
+            --success-color: #2ecc71;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        input[type="submit"] {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        input[type="submit"]:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .error-message {
+            color: var(--error-color);
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--error-color);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            input, select {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Registration</h1>
+        <form id="registrationForm" novalidate>
+            <div class="form-group">
+                <label for="name" class="required">Full Name</label>
+                <input type="text" id="name" name="name" required 
+                       minlength="2" maxlength="50"
+                       placeholder="Enter your full name">
+                <div class="error-message" id="nameError">
+                    Please enter your full name (2-50 characters)
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email" class="required">Email Address</label>
+                <input type="email" id="email" name="email" required
+                       placeholder="example@domain.com">
+                <div class="error-message" id="emailError">
+                    Please enter a valid email address
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="age" class="required">Age</label>
+                <input type="number" id="age" name="age" required
+                       min="6" max="299" 
+                       placeholder="Enter your age">
+                <div class="error-message" id="ageError">
+                    Please enter a valid age between 6 and 299
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="program">Program of Study</label>
+                <select id="program" name="program">
+                    <option value="" selected disabled>Select your program</option>
+                    <option value="computer_science">Computer Science</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="mathematics">Mathematics</option>
+                    <option value="physics">Physics</option>
+                    <option value="biology">Biology</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="interests">Areas of Interest (Select at least one)</label>
+                <select id="interests" name="interests[]" multiple size="3">
+                    <option value="artificial_intelligence">Artificial Intelligence</option>
+                    <option value="cybersecurity">Cybersecurity</option>
+                    <option value="data_science">Data Science</option>
+                    <option value="web_development">Web Development</option>
+                    <option value="mobile_development">Mobile Development</option>
+                </select>
+            </div>
+            
+            <input type="submit" value="Register">
+        </form>
+        
+        <div class="form-footer">
+            <p>Fields marked with * are required</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registrationForm');
+            
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                // Reset error messages
+                document.querySelectorAll('.error-message').forEach(el => {
+                    el.style.display = 'none';
+                });
+                
+                let isValid = true;
+                
+                // Validate name
+                const nameInput = document.getElementById('name');
+                if (!nameInput.value.trim() || 
+                    nameInput.value.trim().length < 2 || 
+                    nameInput.value.trim().length > 50) {
+                    document.getElementById('nameError').style.display = 'block';
+                    isValid = false;
+                }
+                
+                // Validate email
+                const emailInput = document.getElementById('email');
+                if (!emailInput.validity.valid) {
+                    document.getElementById('emailError').style.display = 'block';
+                    isValid = false;
+                }
+                
+                // Validate age
+                const ageInput = document.getElementById('age');
+                if (!ageInput.validity.valid || 
+                    parseInt(ageInput.value) < 6 || 
+                    parseInt(ageInput.value) > 299) {
+                    document.getElementById('ageError').style.display = 'block';
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Form is valid - process submission
+                    alert('Registration successful!');
+                    // Here you would typically send data to server
+                    // form.submit();
+                }
+            });
+            
+            // Add real-time validation feedback
+            document.getElementById('name').addEventListener('input', function() {
+                if (this.validity.valid) {
+                    document.getElementById('nameError').style.display = 'none';
+                }
+            });
+            
+            document.getElementById('email').addEventListener('input', function() {
+                if (this.validity.valid) {
+                    document.getElementById('emailError').style.display = 'none';
+                }
+            });
+            
+            document.getElementById('age').addEventListener('input', function() {
+                if (this.validity.valid && 
+                    parseInt(this.value) >= 6 && 
+                    parseInt(this.value) <= 299) {
+                    document.getElementById('ageError').style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
